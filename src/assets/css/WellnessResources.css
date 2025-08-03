@@ -1,0 +1,53 @@
+.Resources-container {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  font-family: 'Poppins', sans-serif;
+  
+}
+
+.Resources-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.Resources-header h2 {
+  color: #012a4a;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.search-bar {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  min-width: 220px;
+}
+
+.Resources-resources {
+  width: 100%;
+  overflow-x: auto;
+  gap: 1.2rem;
+  display: flex;
+}
+
+.resource-resource-card {
+  min-width: 300px;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.resource-resource-card h3 {
+  color: #012a4a;
+  margin-bottom: 0.5rem;
+}
+
+.resource-resource-card a {
+  color: #012a4a;
+  text-decoration: underline;
+}

@@ -1,0 +1,58 @@
+.semana-calendar-container {
+  max-width: 100%;
+  padding: 0px;
+  background-color: #f5f9ff;
+  border-radius: 10px;
+}
+
+.semana-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.semana-calendar-header button {
+  background-color: #012a4a;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.semana-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.dia-semana {
+  background-color: white;
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+  height: 270px;
+  overflow-y: auto;
+}
+
+.dia-header {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #012a4a;
+}
+
+.eventos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width:100%;
+}
+
+.evento-item {
+  background-color: #dbe9ff;
+  margin-bottom: 4px;
+  padding: 4px 2px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}

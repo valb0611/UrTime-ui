@@ -1,0 +1,25 @@
+.stats-container {
+  border-radius: 10px;
+  width: 96%;
+}
+
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #012a4a;
+}
+
+.stats-section {
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}

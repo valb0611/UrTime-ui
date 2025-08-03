@@ -1,0 +1,270 @@
+.formulario-evento-container {
+  background-color: white;
+  border-radius: 20px;
+  padding: 25px;
+  width: 300px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.formulario-evento-container h3 {
+  font-size: 1.4rem;
+  color: #012a4a;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.formulario-evento-container label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #012a4a;
+}
+
+.formulario-evento-container input,
+.formulario-evento-container select,
+.formulario-evento-container textarea {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  font-family: inherit;
+  width: 100%;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.formulario-evento-container input:focus,
+.formulario-evento-container select:focus,
+.formulario-evento-container textarea:focus {
+  border-color: #89c2d9;
+}
+
+.formulario-evento-container textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.formulario-evento-container .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formulario-evento-container .submit-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background-color: #012a4a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.formulario-evento-container .submit-btn:hover {
+  background-color: #0069d9;
+}
+
+
+
+
+.formulario-evento-container-2 {
+  background-color: white;
+  border-radius: 20px;
+  padding: 25px;
+  width: 300px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.formulario-evento-container-2 h3 {
+  font-size: 1.4rem;
+  color: #012a4a;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.formulario-evento-container-2 label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #012a4a;
+}
+
+.formulario-evento-container-2 input,
+.formulario-evento-container-2 select,
+.formulario-evento-container-2 textarea {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  font-family: inherit;
+  width: 100%;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.formulario-evento-container-2 input:focus,
+.formulario-evento-container-2 select:focus,
+.formulario-evento-container-2 textarea:focus {
+  border-color: #89c2d9;
+}
+
+.formulario-evento-container-2 textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.formulario-evento-container-2 .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formulario-evento-container-2 .submit-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background-color: #012a4a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.formulario-evento-container-2 .submit-btn:hover {
+  background-color: #0069d9;
+}
+
+.switch-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin: auto;
+}
+
+.switch-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #012a4a;
+}
+
+.form-switch {
+  position: relative;
+  display: inline-block;
+  width: 45px;
+  height: 24px;
+}
+
+.form-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 34px;
+}
+
+.switch-slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.form-switch input:checked + .switch-slider {
+  background-color: #012a4a;
+}
+
+.form-switch input:checked + .switch-slider::before {
+  transform: translateX(21px);
+}
+
+
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup {
+  background-color: white;
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  max-width: 90%;
+  font-family: 'Poppins', sans-serif;
+}
+
+.popup h3 {
+  font-size: 1.3rem;
+  color: #012a4a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.popup .form-group {
+  margin-bottom: 15px;
+}
+
+.popup input[type="text"],
+.popup input[type="date"] {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.popup button {
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background-color: #012a4a;
+  color: white;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.popup button:hover {
+  background-color: #0069d9;
+}

@@ -1,0 +1,50 @@
+.pomodoro-container {
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Poppins', sans-serif;
+  width: 70%;
+  
+}
+
+.pomodoro-container.study {
+  border-left: 8px solid #012a4a;
+}
+
+.pomodoro-container.shortBreak {
+  border-left: 8px solid #2ecc71;
+}
+
+.pomodoro-container.longBreak {
+  border-left: 8px solid #e67e22;
+}
+
+.timer-display {
+  font-size: 3rem;
+  margin: 1rem 0;
+  color: #012a4a;
+}
+
+.controls button {
+  margin: 0 0.5rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #012a4a;
+  color: white;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background-color: #014a7a;
+}
+
+.cycle-indicator {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}

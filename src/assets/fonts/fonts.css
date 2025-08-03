@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'Heavitas';
+  src: url('./Heavitas.ttf') format('truetype');
+}
+
+.Intro, .mas {
+  font-family: 'Heavitas', sans-serif;
+  font-weight: 300;
+  color: white;
+  margin: 0;
+}
+
+.Intro {
+  font-size: 300%;
+}
+
+.mas {
+  font-size: 900%;
+}

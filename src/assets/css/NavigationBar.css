@@ -1,0 +1,34 @@
+.NavBar{
+  display: flex;
+  width: 95%;
+  margin-top: 30px;
+  height: 10%;
+  background-color: white;
+  align-items: center;
+  padding: 20px;
+  border-radius: 20px;
+  color: #012a4a; 
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.logout-button-outer {
+ 
+  top: 20px;
+  right: 30px;
+  z-index: 10;
+  padding: 10px 20px;
+  background-color: white;
+  color: #012a4a;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: background 0.2s ease;
+}
+
+.logout-button-outer:hover {
+  background-color: #e6f1f5;
+}
