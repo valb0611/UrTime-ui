@@ -326,7 +326,7 @@ const Dashboard = () => {
                         <div className="calendar-column">
                            <div className="pending-section">
                             <div className="pending-header">
-                            <h2>Todos los Pendientes</h2>
+                            <h2>Todas tus Tareas</h2>
                             <div className="pending-filters">
                                 <label>Filtrar por: </label>
                                 <select value={filter} onChange={handleFilterChange}>
@@ -340,7 +340,7 @@ const Dashboard = () => {
                     
                             <div className="pending-list">
                             {filteredPendientes.length === 0 ? (
-                                <div className="no-pendings">No tienes pendientes por ahora</div>
+                                <div className="no-pendings">No tienes tareas por ahora</div>
                             ) : (
                                 filteredPendientes.map((item, index) => (
                                 <div className="pending-item" key={index}>
@@ -415,7 +415,7 @@ const Dashboard = () => {
 
                             <div className="pending-section">
                                 <div className="pending-header">
-                                <h2>Pendientes</h2>
+                                <h2>Tareas Pendientes</h2>
                                 <div className="pending-filters">
                                     <label>Filtrar por: </label>
                                     <select value={filter} onChange={handleFilterChange}>
@@ -504,7 +504,7 @@ const Dashboard = () => {
 
                             <div className="pending-section">
                                 <div className="pending-header">
-                                <h2>Completados </h2>
+                                <h2>Tareas Completadas </h2>
                                 <div className="pending-filters">
                                     <label>Filtrar por: </label>
                                     <select value={filter} onChange={handleFilterChange}>
@@ -518,7 +518,7 @@ const Dashboard = () => {
                         
                                 <div className="pending-list">
                                 {filteredPendientes.length === 0 ? (
-                                    <div className="no-pendings">No tienes pendientes por ahora</div>
+                                    <div className="no-pendings">No tienes tares completadas por ahora</div>
                                 ) : (
                                     tareasCompletadas.map((item, index) => (
                                     <div className="pending-item" key={index}>

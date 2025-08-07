@@ -58,9 +58,9 @@ const PomodoroTimer = () => {
 
   return (
     <div className={`pomodoro-container ${mode}`}>
-      <h3>
+      <h2>
         {mode === 'study' ? 'Estudiar' : mode === 'shortBreak' ? 'Descanso corto' : 'Descanso largo'}
-      </h3>
+      </h2>
       <div className="timer-display">{formatTime(timeLeft)}</div>
       <div className="controls">
         <button onClick={handleStartPause}>{isRunning ? 'Pausar' : 'Iniciar'}</button>

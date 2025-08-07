@@ -60,12 +60,6 @@ const StudyMode = () => {
           <main className="main-dashboard">
             <div className="first-part">
               <PomodoroTimer/>
-
-              <div className="quick-access-cards">
-                <div className="access-card">Calendario</div>
-                <div className="access-card">Resumen</div>
-                <div className="access-card">Notas</div>
-              </div>
             </div>
 
             <Pendings />

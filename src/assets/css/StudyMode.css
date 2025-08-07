@@ -86,32 +86,12 @@ body, html {
 .first-part{
     display: flex;
     gap: 30px;
+    width: 100%;
 }
 /* Top bar */
 .top-bar {
   display: flex;
   justify-content: flex-end;
-}
-
-
-
-/* Info Card */
-.user-info-card {
-  background-color: white;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  color: #012a4a;
-  height: 350px; 
-  width:80%;
-}
-
-
-/* Quick access cards */
-.quick-access-cards {
- display: flex;
-  flex-direction: column;
-  gap: 15px;
 }
 
 .access-card {

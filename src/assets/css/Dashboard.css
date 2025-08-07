@@ -155,23 +155,7 @@ body, html {
 }
 
 /* Día seleccionado */
-.react-calendar__tile--active {
-  background-color: #012a4a !important;
-  color: white !important;
-  border-radius: 10px;
-}
 
-/* Día seleccionado cuando el mouse está encima */
-.react-calendar__tile--active:hover {
-  background-color: #01467a !important; /* un azul un poco más claro */
-}
-
-/* Día con foco (cuando usás teclado o al hacer clic) */
-.react-calendar__tile:focus {
-  background-color: #012a4a !important;
-  color: white !important;
-  border-radius: 10px;
-}
 
 .calendar-column {
   display: flex;
@@ -180,3 +164,68 @@ body, html {
   width: 70%;
 }
 
+.floating-lock-btn {
+  
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #012a4a; /* Azul */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  transition: background 0.3s ease;
+}
+
+.floating-lock-btn:hover {
+  background-color: #01467a; 
+}
+
+
+.floating-lock-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.lock-tooltip {
+  background-color: #012a4a;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-width: 250px;
+  line-height: 1.4;
+}
+
+.tooltip-subtext {
+  font-size: 0.8rem;
+  color: #d0dbe4;
+  position: relative;
+  display: block;
+  margin-top: 8px;
+  padding-right: 20px;
+}
+
+.close-tooltip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: #ffffff;
+  cursor: pointer;
+}

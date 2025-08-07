@@ -1,3 +1,6 @@
+/* global chrome */
+
+
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../assets/css/Dashboard.css';
@@ -6,9 +9,12 @@ import SideBar from '../components/sideBar';
 import UserStats from '../components/UserStats';
 import NavigationBar from '../components/NavigationBar'; 
 import { jwtDecode } from 'jwt-decode';
+import { FaLock } from 'react-icons/fa';
+
 
 
 const Dashboard = () => {
+  const [modoConcentracion, setModoConcentracion] = useState(false);
   const navigate = useNavigate();
   const [usuario, setUsuario] = useState(null);
   const [pendientes, setPendientes] = useState([]);
@@ -18,6 +24,24 @@ const Dashboard = () => {
     localStorage.removeItem('token');
     navigate('/login');
   };
+
+  
+  useEffect(() => {
+    const handleStorageChange = (event) => {
+      if (event.key === 'modoConcentracion') {
+        setModoConcentracion(event.newValue === 'true');
+      }
+    };
+    window.addEventListener('storage', handleStorageChange);
+
+    // Al montar, lee el valor actual
+    const estadoGuardado = localStorage.getItem('modoConcentracion');
+    if (estadoGuardado === 'true') {
+      setModoConcentracion(true);
+    }
+
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   // Obtener datos del usuario
   useEffect(() => {
@@ -121,7 +145,7 @@ const [alertMsg, setAlertMsg] = useState('');
     fetchStats();
   }, [token, idUsuario]);
 
-  if (alertMsg) return <p className="error">{alertMsg}</p>;
+  if (alertMsg) return <p className="error" >{alertMsg}</p>;
   if (!stats) return <p>Cargando estadísticas...</p>;
 
   const totalTareas = stats.TareasCreadas || 0;
@@ -129,6 +153,35 @@ const [alertMsg, setAlertMsg] = useState('');
   const porcentajeCompletadas = totalTareas > 0 ? ((tareasCompletadas / totalTareas) * 100).toFixed(1) : 0;
   const tiempoHoras = stats.tiempoTotal || 0;
   const tiempoFormateado = tiempoHoras > 0 ? (tiempoHoras / 60).toFixed(1):0;
+
+
+
+  //Bloqueo de Paginas
+
+  const EXTENSION_ID = 'hfeaenhhkmbgpodmcigllcdepdclcnnj';  // Reemplaza con tu ID real
+
+ const toggleModoConcentracion = () => {
+  const nuevoEstado = !modoConcentracion;
+  setModoConcentracion(nuevoEstado);
+  localStorage.setItem('modoConcentracion', nuevoEstado ? 'true' : 'false');
+
+  if (window.chrome && window.chrome.runtime && window.chrome.runtime.sendMessage) {
+    chrome.runtime.sendMessage(
+      EXTENSION_ID,
+      { activarModo: nuevoEstado },
+      (response) => {
+        if (chrome.runtime.lastError) {
+          console.error("Error al comunicar con la extensión:", chrome.runtime.lastError.message);
+        } else {
+          console.log("Extensión respondió:", response);
+        }
+      }
+    );
+  } else {
+    console.warn("Extensión no detectada o 'chrome.runtime' no disponible.");
+  }
+};
+
 
 
   return (
@@ -158,16 +211,26 @@ const [alertMsg, setAlertMsg] = useState('');
                 </div>
                     
               </div>
-
-              <div className="quick-access-cards">
-                <div className="access-card">Calendario</div>
-                <div className="access-card">Resumen</div>
-                <div className="access-card">Notas</div>
-              </div>
             </div>
 
-            <Pendings />
-             
+            <Pendings  />
+
+             <div className="floating-lock-container">
+                <div className="lock-tooltip">
+                  {modoConcentracion ? 'Modo concentración activo' : 'Modo concentración apagado'}
+                  <br />
+                  <span className="tooltip-subtext">
+                    Haz click en el icono para {modoConcentracion ? 'desbloquear' : 'bloquear'} distracciones
+                  </span>
+                </div>
+                <button className="floating-lock-btn" onClick={toggleModoConcentracion}>
+                  <FaLock size={20} color="white" />
+                </button>
+              </div>
+
+              
+
+
           </main>
            
         </div>

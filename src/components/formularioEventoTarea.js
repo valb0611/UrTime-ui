@@ -171,7 +171,13 @@ const FormEventoTarea = ({ onSubmit, idHorarioSeleccionado, setIdHorarioSeleccio
             <option value="">Seleccionar tipo</option>
             <option value="clase">Clase</option>
             <option value="pendiente">Pendiente</option>
+            <option value="ocio">Ocio</option>
+            <option value="amigos">Amigos</option>
+            <option value="deporte">Deporte</option>
+            <option value="espiritual">Espiritual</option>
+            <option value="salud">Salud</option>
             <option value="descanso">Descanso</option>
+            <option value="otro">Otro</option>
           </select>
         </div>
 

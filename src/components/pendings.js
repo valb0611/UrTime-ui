@@ -219,31 +219,66 @@ useEffect(() => {
 
 // 3. Enviar correos (solo una vez, cuando usuario y pendientes estén listos)
 useEffect(() => {
-  if (!usuario?.Correo || pendientes.length === 0) return;
+  const token = localStorage.getItem('token');
+  if (!token) return;
 
-  const yaEnviados = sessionStorage.getItem('yaEnvioCorreos');
-  if (yaEnviados) return;
+  const usuario = jwtDecode(token);
+  const fechaHoy = new Date();
+  fechaHoy.setHours(0, 0, 0, 0); // limpiar horas
 
-  const enviarCorreos = async () => {
-    const ahora = new Date();
-    const dentroDe24Horas = new Date(ahora.getTime() + 24 * 60 * 60 * 1000);
+  const fechaManana = new Date(fechaHoy);
+  fechaManana.setDate(fechaHoy.getDate() + 1);
 
-    for (const tarea of pendientes) {
-      const fechaEntrega = new Date(tarea.FechaEntrega);
-      if (
-        tarea.Recordatorio &&
-        fechaEntrega > ahora &&
-        fechaEntrega <= dentroDe24Horas &&
-        !tarea.Estado
-      ) {
-        await enviarCorreoRecordatorio(tarea);
-      }
-    }
-    sessionStorage.setItem('yaEnvioCorreos', 'true');
-  };
+  const fechaHoyTexto = fechaHoy.toDateString();
 
-  enviarCorreos();
-}, [usuario?.Correo, pendientes]);
+  const ultimaFechaEnvio = sessionStorage.getItem('fechaEnvioCorreosPendientes');
+  if (ultimaFechaEnvio === fechaHoyTexto) return;
+
+  const tareasCercanasAVencer = pendientes.filter((tarea) => {
+    const fechaLimite = new Date(tarea.fechaLimite);
+    fechaLimite.setHours(0, 0, 0, 0); // quitar horas
+    return (
+      fechaLimite.getTime() === fechaHoy.getTime() ||
+      fechaLimite.getTime() === fechaManana.getTime()
+    );
+  });
+
+  if (tareasCercanasAVencer.length === 0) {
+    console.log("No hay tareas cercanas a vencer hoy o mañana.");
+    return;
+  }
+
+  const tareasFormateadas = tareasCercanasAVencer.map((tarea) => ({
+    idTarea: tarea.idTarea,
+    nombre: tarea.nombre,
+    descripcion: tarea.descripcion,
+    fechaLimite: tarea.fechaLimite,
+    completada: tarea.completada,
+    idUsuario: tarea.idUsuario
+  }));
+
+  fetch('http://localhost:3000/pendientes/enviarRecordatorios', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ pendientes: tareasFormateadas }),
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error('Error al enviar recordatorios');
+      return res.json();
+    })
+    .then((data) => {
+      console.log('Correos enviados:', data);
+      sessionStorage.setItem('fechaEnvioCorreosPendientes', fechaHoyTexto);
+    })
+    .catch((err) => {
+      console.error('Error al enviar correos:', err);
+    });
+}, [pendientes]);
+
+
 
 
   return (

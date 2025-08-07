@@ -71,7 +71,7 @@ const FormNuevoHorario = ({ setIdHorarioSeleccionado, onHorarioCreado }) => {
       </div>
 
       <div className="form-group">
-        <label>Fecha:</label>
+        <label>Fecha de finalización:</label>
         <input
           type="date"
           name="Fecha"
